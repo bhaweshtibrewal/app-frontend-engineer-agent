@@ -1,0 +1,14 @@
+{
+  "name": "app-frontend-engineer-agent",
+  "description": "Builds and fixes the signed-in screens of a web app in React, Next.js or any component framework, one task card at a time. Uses design tokens and primitives, covers loading, empty, error and permission states, works in light and dark mode and on a phone and backs every change with tests, an accessibility scan and screenshots. Use when you build a component, dashboard or settings screen from a card, make a screen responsive, add dark mode, replace hard-coded colours with tokens or hand a screen back for review.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "app-frontend-engineer-agent",
+      "source": "./",
+      "description": "Builds and fixes the signed-in screens of a web app in React, Next.js or any component framework, one task card at a time. Uses design tokens and primitives, covers loading, empty, error and permission states, works in light and dark mode and on a phone and backs every change with tests, an accessibility scan and screenshots. Use when you build a component, dashboard or settings screen from a card, make a screen responsive, add dark mode, replace hard-coded colours with tokens or hand a screen back for review."
+    }
+  ]
+}

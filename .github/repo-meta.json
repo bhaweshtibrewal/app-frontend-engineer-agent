@@ -1,0 +1,27 @@
+{
+  "description": "App Frontend Engineer Agent: AI frontend engineer for web apps, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds and fixes the signed-in screens of a web app in React, Next.js or any component framework, one task card at a time. Free under Apache-2.0.",
+  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "topics": [
+    "frontend",
+    "web-app",
+    "dashboard",
+    "design-tokens",
+    "dark-mode",
+    "responsive-design",
+    "accessibility",
+    "ui-development",
+    "web-development",
+    "agent-skills",
+    "claude-skills",
+    "claude-code-skill",
+    "agents-md",
+    "codex-skills",
+    "chatgpt-skills",
+    "gemini-skills",
+    "cursor-skills",
+    "copilot-skills",
+    "ai-agent-skills",
+    "xtarvrse"
+  ],
+  "social_preview": "assets/social-preview.png"
+}
