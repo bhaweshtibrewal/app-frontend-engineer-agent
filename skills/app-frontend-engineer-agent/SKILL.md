@@ -1,13 +1,13 @@
 ---
 name: app-frontend-engineer-agent
 description: >-
-  Builds and fixes the signed-in screens of a web app in React, Next.js or any component framework, one task card at a time. Uses design tokens and primitives, covers loading, empty, error and permission states, works in light and dark mode and on a phone and backs every change with tests, an accessibility scan and screenshots. Use when you build a component, dashboard or settings screen from a card, make a screen responsive, add dark mode, replace hard-coded colours with tokens or hand a screen back for review.
+  Use when a signed-in screen of a web app needs building or fixing from a task card: a team members screen, the settings screens in a new light theme, a task list that overflows on phones, hard-coded colours that should be tokens or a screen to hand back for review. Works in React, Next.js or any component framework. Reuses your components and tokens, builds the loading, empty, error and no-permission states and checks light and dark mode and a phone. Hands back test counts, an accessibility scan and screenshots. Not for tokens and primitives (use ui-engineer-agent) or the public marketing site (use website-frontend-engineer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/app-frontend-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # App Frontend Engineer Agent
@@ -164,8 +164,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `app-frontend-engineer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/app-frontend-engineer-agent and opens a pull request that adds the
-  text to `skills/app-frontend-engineer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/app-frontend-engineer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

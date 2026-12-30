@@ -1,25 +1,73 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="App Frontend Engineer Agent: Signed-in app screens: tokens, both themes, phone-safe and tested. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="App Frontend Engineer Agent: Signed-in app screens: tokens, both themes, phone-safe and tested. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # App Frontend Engineer Agent: AI frontend engineer for web apps
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/app-frontend-engineer-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/app-frontend-engineer-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/app-frontend-engineer-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/app-frontend-engineer-agent/SKILL.md)
+<h3>Get a finished screen back with tests, shots and a list of what it reused.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/app-frontend-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: the card for a team members screen, then the hand-back with the result, the test count and the accessibility scan." width="100%"></picture></p>
 
 </div>
 
 **App Frontend Engineer Agent** is a free, open-source AI agent skill. It builds and fixes the signed-in screens of a web app: token-only styling, both themes, phone-safe layouts, accessible status signals and tests with counts. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>It looks for what you already have</h3>
+
+<img align="right" src="assets/row-1.svg" alt="It looks for what you already have: quoted from the worked example" width="470">
+
+It searches your components before it builds, so you do not get a second table.
+
+<br clear="all">
+
+<h3>Checked at three sizes in both themes</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Checked at three sizes in both themes: quoted from the worked example" width="470">
+
+Screenshots come at desktop width and phone width and at 200 percent zoom.
+
+<br clear="all">
+
+<h3>A viewer sees a different screen</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A viewer sees a different screen: quoted from the worked example" width="470">
+
+It builds what a person without permission sees and does not leave it to chance.
+
+<br clear="all">
+
+**What it won't do:** tokens and primitives (use the [UI Engineer Agent](https://github.com/bhaweshtibrewal/ui-engineer-agent)) or the public marketing site (use the [Website Frontend Engineer Agent](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The skill takes one task card at a time and walks the agent through:
+
+1. **Start.** Fresh branch, read the card and the code, search for patterns to reuse, check the stop signs.
+2. **Build.** Style through tokens and primitive props only. Fetch through the shared helper. Show what the route returns.
+3. **Themes.** Replace literal colours with tokens. List missing tokens instead of inventing colours.
+4. **Phone.** No sideways scroll at 390px, 44px touch targets, 16px field text.
+5. **Accessibility.** An axe scan on every changed screen, with the count recorded.
+6. **Test and shoot.** Type check, named tests with counts, before and after shots at two widths in each theme, plus 200 percent text zoom.
+7. **Hand back.** A short note a reviewer can check line by line.
+8. **One-time effects.** Sign-in callbacks and token exchanges stay safe when development mode runs effects twice.
+9. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/app-frontend-engineer-agent.md`, detects what
+   it can and asks at most 5 questions with defaults (never a secret, never over your edits).
+
+The `references/` folder holds a seven-row state matrix (loading, empty, error, partial, success, no permission, offline), screen conventions for forms, optimistic updates and long lists, the stop signs that send a card back unbuilt, the hand-back template and a worked example card.
+
+</details>
 
 ## Quick install
 
@@ -45,22 +93,8 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
-
-The skill takes one task card at a time and walks the agent through:
-
-1. **Start.** Fresh branch, read the card and the code, search for patterns to reuse, check the stop signs.
-2. **Build.** Style through tokens and primitive props only. Fetch through the shared helper. Show what the route returns.
-3. **Themes.** Replace literal colours with tokens. List missing tokens instead of inventing colours.
-4. **Phone.** No sideways scroll at 390px, 44px touch targets, 16px field text.
-5. **Accessibility.** An axe scan on every changed screen, with the count recorded.
-6. **Test and shoot.** Type check, named tests with counts, before and after shots at two widths in each theme, plus 200 percent text zoom.
-7. **Hand back.** A short note a reviewer can check line by line.
-8. **One-time effects.** Sign-in callbacks and token exchanges stay safe when development mode runs effects twice.
-9. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/app-frontend-engineer-agent.md`, detects what
-   it can and asks at most 5 questions with defaults (never a secret, never over your edits).
-
-The `references/` folder holds a seven-row state matrix (loading, empty, error, partial, success, no permission, offline), screen conventions for forms, optimistic updates and long lists, the stop signs that send a card back unbuilt, the hand-back template and a worked example card.
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
 ## First run
 
@@ -69,6 +103,29 @@ Install it and ask for a task. The first time, it looks for `.crew/profile.md` (
 project, asks at most 5 short questions with a default for each and shows what it will save before saving it. Say
 "skip" to use the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a
 secret (only the name of an environment variable) and never overwrites a line you edited.
+
+## How it works
+
+1. The skill is one folder: `skills/app-frontend-engineer-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the card is clear, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes.
+- Stay inside the card's write list. Anything outside it goes back to the lead as a note.
+- Never print a secret. Never change production settings, environment variables or migrations.
+- Use headless browsers for screenshots.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -101,23 +158,10 @@ The task list scrolls sideways on phones. Find the cause and fix it without touc
 Fill the state matrix for the invoices screen and build every state, then run axe and report the count.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/app-frontend-engineer-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the card is clear, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-- Stay inside the card's write list. Anything outside it goes back to the lead as a note.
-- Never print a secret. Never change production settings, environment variables or migrations.
-- Use headless browsers for screenshots.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -125,7 +169,7 @@ App Frontend Engineer Agent is one folder in the open Agent Skills format (`skil
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install app-frontend-engineer-agent@xtarvrse-skills` or copy `skills/app-frontend-engineer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install app-frontend-engineer-agent@bhaweshtibrewal` or copy `skills/app-frontend-engineer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/app-frontend-engineer-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -146,15 +190,20 @@ git clone https://github.com/bhaweshtibrewal/app-frontend-engineer-agent
 mkdir -p ~/.agents/skills && cp -R app-frontend-engineer-agent/skills/app-frontend-engineer-agent ~/.agents/skills/
 ```
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is App Frontend Engineer Agent?
 
-App Frontend Engineer Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It builds and fixes the signed-in screens of a web app: token-only styling, both themes, phone-safe layouts, accessible status signals and tests with counts.
+App Frontend Engineer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It builds and fixes the signed-in screens of a web app: token-only styling, both themes, phone-safe layouts, accessible status signals and tests with counts.
 
 ### Is App Frontend Engineer Agent a Claude skill?
 
-Yes. App Frontend Engineer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. App Frontend Engineer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does App Frontend Engineer Agent work with ChatGPT and Gemini?
 
@@ -176,13 +225,18 @@ Run `npx skills add bhaweshtibrewal/app-frontend-engineer-agent`. The other rout
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install app-frontend-engineer-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install app-frontend-engineer-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -214,6 +268,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -225,7 +284,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -242,6 +301,8 @@ pip install skills-ref && agentskills validate skills/app-frontend-engineer-agen
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -261,4 +322,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 App Frontend Engineer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
