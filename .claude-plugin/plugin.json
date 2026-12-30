@@ -1,7 +1,7 @@
 {
   "name": "app-frontend-engineer-agent",
   "description": "Use when a signed-in screen of a web app needs building or fixing from a task card: a team members screen, the settings screens in a new light theme, a task list that overflows on phones, hard-coded colours that should be tokens or a screen to hand back for review. Works in React, Next.js or any component framework. Reuses your components and tokens, builds the loading, empty, error and no-permission states and checks light and dark mode and a phone. Hands back test counts, an accessibility scan and screenshots. Not for tokens and primitives (use ui-engineer-agent) or the public marketing site (use website-frontend-engineer-agent).",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
