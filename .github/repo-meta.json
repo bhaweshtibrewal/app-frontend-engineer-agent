@@ -1,6 +1,6 @@
 {
   "description": "App Frontend Engineer Agent: AI frontend engineer for web apps, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds and fixes the signed-in screens of a web app in React, Next.js or any component framework, one task card at a time. Apache-2.0.",
-  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/app-frontend-engineer-agent/",
+  "homepage": "https://bhaweshtibrewal.com/ai-agents/app-frontend-engineer-agent/",
   "topics": [
     "frontend",
     "web-app",
