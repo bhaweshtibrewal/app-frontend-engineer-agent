@@ -124,27 +124,27 @@
 <line x1="774.7" y1="149.8" x2="897.6" y2="325.3" stroke="#6EA8FE" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="1100.9" y1="307.5" x2="932.6" y2="397.7" stroke="#6EA8FE" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="1100.9" y1="307.5" x2="968.3" y2="456.6" stroke="#6EA8FE" stroke-opacity="0.35" stroke-width="1.2"/>
-<circle cx="897.6" cy="325.3" r="20" fill="url(#halo)"/>
+<circle cx="897.6" cy="325.3" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="897.6" cy="325.3" r="4.2" fill="#6EA8FE"/>
-<circle cx="897.6" cy="325.3" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
-<circle cx="932.6" cy="397.7" r="20" fill="url(#halo)"/>
+<circle cx="897.6" cy="325.3" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
+<circle cx="932.6" cy="397.7" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="932.6" cy="397.7" r="4.2" fill="#6EA8FE"/>
-<circle cx="932.6" cy="397.7" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
-<circle cx="836.7" cy="394.8" r="20" fill="url(#halo)"/>
+<circle cx="932.6" cy="397.7" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
+<circle cx="836.7" cy="394.8" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="836.7" cy="394.8" r="4.2" fill="#6EA8FE"/>
-<circle cx="836.7" cy="394.8" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
-<circle cx="968.3" cy="456.6" r="20" fill="url(#halo)"/>
+<circle cx="836.7" cy="394.8" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
+<circle cx="968.3" cy="456.6" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="968.3" cy="456.6" r="4.2" fill="#6EA8FE"/>
-<circle cx="968.3" cy="456.6" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
-<circle cx="794.1" cy="291.2" r="20" fill="url(#halo)"/>
+<circle cx="968.3" cy="456.6" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
+<circle cx="794.1" cy="291.2" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="794.1" cy="291.2" r="4.2" fill="#6EA8FE"/>
-<circle cx="794.1" cy="291.2" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
-<circle cx="774.7" cy="149.8" r="20" fill="url(#halo)"/>
+<circle cx="794.1" cy="291.2" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
+<circle cx="774.7" cy="149.8" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="774.7" cy="149.8" r="4.2" fill="#6EA8FE"/>
-<circle cx="774.7" cy="149.8" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
-<circle cx="1100.9" cy="307.5" r="20" fill="url(#halo)"/>
+<circle cx="774.7" cy="149.8" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
+<circle cx="1100.9" cy="307.5" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="1100.9" cy="307.5" r="4.2" fill="#6EA8FE"/>
-<circle cx="1100.9" cy="307.5" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
+<circle cx="1100.9" cy="307.5" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
 <circle cx="463.6" cy="593.4" r="1.1" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="983.9" cy="524.2" r="1.0" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="1026.6" cy="253.0" r="0.6" fill="#7C776E" fill-opacity=".5"/>
@@ -207,9 +207,9 @@
 <circle cx="772.5" cy="576.8" r="0.7" fill="#7C776E" fill-opacity=".5"/>
 <rect width="1280" height="640" fill="url(#fade)"/>
 </g>
-<rect x="72" y="68" width="323" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
+<rect x="72" y="68" width="449" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
 <circle cx="89" cy="83" r="4.5" fill="#6EA8FE"/>
-<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">XTARVRSE SKILLS  ·  ENGINEERING</text>
+<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">BHAWESH TIBREWAL  ·  AI AGENT  ·  ENGINEERING</text>
 <text x="69" y="245" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="78" font-weight="700" letter-spacing="-2.3" fill="#F6F3EC">App Frontend</text>
 <text x="69" y="326" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="78" font-weight="700" letter-spacing="-2.3" fill="#F6F3EC">Engineer Agent</text>
 <text x="72" y="383" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#B9B4AA">Signed-in app screens: tokens, both themes,</text>
