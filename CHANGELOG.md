@@ -2,6 +2,12 @@
 
 All notable changes to App frontend engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "App Frontend Engineer: app screens that hold up on a bad day". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 - Fixed: a local `.html` page could read every file of its folder, `.env` and links to other places included, and send them to any website. It gets only the open files of its folder now and reaches no other host. Fonts and scripts from the web are missing on a local page, so its pictures can look different. The script names those hosts. Give the page as a web address if you need them.
