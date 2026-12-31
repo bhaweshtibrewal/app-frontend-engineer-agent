@@ -1,6 +1,6 @@
 # App Frontend Engineer Agent
 
-> App Frontend Engineer Agent: AI frontend engineer for web apps, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds and fixes the signed-in screens of a web app in React, Next.js or any component framework, one task card at a time. Free under Apache-2.0.
+> App Frontend Engineer Agent: AI frontend engineer for web apps, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See your screen slow, empty, broken and offline before a customer does. A script puts the screen into every state (slow, empty, broken, not allowed, offline) on a phone and a desktop and lists what the user would see. Reuses your components and tokens, writes the words for each state and checks light and dark mode. Free under Apache-2.0.
 
 App Frontend Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/app-frontend-engineer-agent. Apache-2.0. See NOTICE.
