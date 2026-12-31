@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/app-frontend-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # App Frontend Engineer Agent
@@ -32,6 +32,8 @@ node scripts/screen_check.mjs http://127.0.0.1:3000/team --api "**/api/members*"
 `--api` is the request that brings the data. The mock is that answer with invented people. Behind a sign-in add `--signin`
 with a saved Playwright state of a **test** account, and keep that file out of git. Run it from the project that has Playwright.
 If it is missing the script says how to add it. Ask before you install anything. Two widths take about a minute.
+A local `.html` file gets the open files of its own folder and nothing from the web: no `.env`, no link that leads out, no fonts or
+scripts from other hosts. The script names what was missing. Need those? Serve the page and give its web address.
 
 It answers the data call itself: with data, after six seconds, with an empty list, with an error 500, with a 403 and offline.
 Then it lists what the screen says in each and saves a picture of every one.

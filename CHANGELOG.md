@@ -2,6 +2,13 @@
 
 All notable changes to App frontend engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- Fixed: a local `.html` page could read every file of its folder, `.env` and links to other places included, and send them to any website. It gets only the open files of its folder now and reaches no other host. Fonts and scripts from the web are missing on a local page, so its pictures can look different. The script names those hosts. Give the page as a web address if you need them.
+- A local page needs `--mock` now, or an `--api` that starts with the address of your server. Before, the page itself could choose which server was asked.
+- Fixed: names of controls and script errors were printed with the control codes the page put in them. They are taken out now and long ones are cut.
+- If you ran the check on a local page that somebody else wrote, in a folder with keys in it, change those keys.
+
 ## v0.5.0
 
 - New: `scripts/screen_check.mjs` answers the screen's data call itself and shows it slow, empty, broken, not allowed and offline, at

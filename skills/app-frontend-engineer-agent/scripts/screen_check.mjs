@@ -8,18 +8,32 @@
 // --mock is a JSON answer with invented data. Without it the first real answer is used, kept in memory only.
 // --signin is a Playwright storage state file for a screen behind a sign-in. Its content is never printed.
 // Needs Playwright in the project you run it from: npm i -D playwright && npx playwright install chromium
+// A local page gets the files of its own folder, but no hidden files (.env), no links out of the folder and no other website: a page that
+// somebody sent you could read files and send them away. Fonts and scripts from the web are missing then, and the script says which.
 // It uses an installed Chrome or Edge when Playwright has no browser of its own. It never installs anything and clicks nothing.
 // Runs axe too when axe-core is in the project, and says when it did not.
 // Does NOT see: data fetched on the server, whether the words are good, what happens after a click, a screen reader's view.
 // Exit 0 nothing found, 1 findings, 2 a state could not be tested.
 import { createRequire } from 'node:module';
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, resolve, sep } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const RAW = 'E_RAW_4711 select from members at db.js:88';
 export const STATES = ['data', 'slow', 'empty', 'broken', 'not allowed', 'offline'];
 const LOCAL = 'http://screen.test/';
+
+// Text of the page as the terminal may show it: no control codes, no hidden characters, not endless.
+export const plain = (s, most = 300) => String(s).replace(/\s+/g, ' ').replace(/\p{C}/gu, '').slice(0, most);
+
+// The file a local page may have, or '' for a hidden one, one outside the folder (also behind a link) and one that is not there.
+export function localFile(folder, pathname) {
+  try {
+    const root = realpathSync(folder), asked = resolve(root, `.${decodeURIComponent(pathname)}`), real = realpathSync(asked);
+    const open = [asked, real].every((f) => f.startsWith(root + sep) && !relative(root, f).split(sep).some((x) => x.startsWith('.')));
+    return open && statSync(real).isFile() ? real : '';
+  } catch { return ''; }
+}
 
 export function parseArgs(argv) {
   const a = { widths: [390, 1440], api: '', mock: '', signin: '', out: '', page: '' };
@@ -45,8 +59,9 @@ export function parseArgs(argv) {
   }
   if (!/^https?:\/\//i.test(a.page)) {
     if (!existsSync(a.page) || !statSync(a.page).isFile()) throw new Error(`not a web address and no such file: ${a.page}`);
-    a.folder = dirname(resolve(a.page));
-    a.page = LOCAL + basename(a.page);
+    a.page = realpathSync(a.page);
+    a.folder = dirname(a.page);
+    a.page = LOCAL + encodeURIComponent(basename(a.page));
   }
   return a;
 }
@@ -124,12 +139,14 @@ function find(names) {
   return null;
 }
 
-async function openBrowser() {
+async function openBrowser(local) {
   const pw = find(['playwright', '@playwright/test', 'playwright-core']);
   if (!pw) throw new Error('Playwright is not in this project. In the project folder: npm i -D playwright && npx playwright install chromium. No state was tested.');
   const errors = [];
+  // The browser of a local page finds no address at all. Its own files and the data call are answered by this script.
+  const args = local ? ['--host-resolver-rules=MAP * ~NOTFOUND', '--force-webrtc-ip-handling-policy=disable_non_proxied_udp'] : [];
   for (const how of [{}, { channel: 'chrome' }, { channel: 'msedge' }]) {
-    try { return await pw.chromium.launch({ headless: true, ...how }); } catch (e) { errors.push(String(e.message).split('\n')[0]); }
+    try { return await pw.chromium.launch({ headless: true, args, ...how }); } catch (e) { errors.push(String(e.message).split('\n')[0]); }
   }
   throw new Error(`Playwright found no browser it can start. Run: npx playwright install chromium (${errors[0]})`);
 }
@@ -142,11 +159,16 @@ async function main(argv) {
   const out = resolve(a.out || `screen-check-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}`);
   if (existsSync(out) && readdirSync(out).length) { console.error(`error: ${out} is not empty, name a new folder with --out`); return 2; }
   let browser;
-  try { browser = await openBrowser(); } catch (e) { console.error(`error: ${e.message}`); return 2; }
+  try { browser = await openBrowser(a.folder); } catch (e) { console.error(`error: ${e.message}`); return 2; }
+  if (a.folder && !a.hasMock && !/^https?:\/\/[^/*?{]+\//i.test(a.api)) { // or the page would choose the server that is asked
+    console.error('error: a local page needs --mock, or an --api that starts with the address of your server. No state was tested.');
+    await browser.close();
+    return 2;
+  }
   mkdirSync(out, { recursive: true });
   const axeSource = (() => { const x = find(['axe-core']); return x && x.source; })();
   const findings = [], untested = [], shots = [];
-  let answer = a.mock, known = !!a.hasMock, asked = new Set(), tests = 0;
+  let answer = a.mock, known = !!a.hasMock, asked = new Set(), blocked = new Set(), tests = 0;
 
   const visit = async (state, width, scheme) => {
     const context = await browser.newContext({ viewport: { width, height: width < 700 ? 844 : 900 }, colorScheme: scheme, reducedMotion: 'no-preference', hasTouch: width < 700, ...(a.signin ? { storageState: a.signin } : {}) });
@@ -154,8 +176,8 @@ async function main(argv) {
       const errors = [];
       let hit = 0;
       if (a.folder) await context.route(`${LOCAL}**`, (r) => {
-        const f = resolve(a.folder, `.${decodeURIComponent(new URL(r.request().url()).pathname)}`);
-        return f.startsWith(a.folder + sep) && existsSync(f) && statSync(f).isFile() ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: 'not found' });
+        const f = localFile(a.folder, new URL(r.request().url()).pathname);
+        return f ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: 'not found' });
       });
       await context.route(a.api, async (r) => {
         hit++;
@@ -170,6 +192,7 @@ async function main(argv) {
       });
       const page = await context.newPage();
       page.on('request', (q) => { if (['fetch', 'xhr'].includes(q.resourceType())) asked.add(q.url().split('?')[0]); });
+      page.on('requestfailed', (q) => { if (a.folder && /NAME_NOT_RESOLVED/.test(q.failure()?.errorText || '')) blocked.add(new URL(q.url()).host); });
       page.on('pageerror', (e) => errors.push(String(e.message).replaceAll(RAW, 'the server text').slice(0, 140)));
       await page.addInitScript(() => { window.__shift = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch { /* not in this browser */ } });
       const res = await page.goto(a.page, { waitUntil: 'load', timeout: 45000 });
@@ -194,12 +217,12 @@ async function main(argv) {
         const m = await page.evaluate(measure);
         if (m.wide > 1) findings.push([where, `scrolls sideways by ${m.wide} px${m.widest ? `, look at ${m.widest}` : ''}`]);
         if (state === 'data' && scheme === 'light') {
-          const list = (l) => l.slice(0, 5).map(([n, w, h]) => `${n} ${w}x${h}`).join(', ') + (l.length > 5 ? ` and ${l.length - 5} more` : '');
+          const list = (l) => l.slice(0, 5).map(([n, w, h]) => `${plain(n, 80)} ${w}x${h}`).join(', ') + (l.length > 5 ? ` and ${l.length - 5} more` : '');
           const tiny = m.small.filter(([, w, h]) => w < 24 || h < 24), thumb = m.small.filter((x) => !tiny.includes(x));
           if (tiny.length) findings.push([where, `controls under 24 px (WCAG 2.2 AA asks for 24 or enough space around): ${list(tiny)}`]);
           if (width < 700 && thumb.length) findings.push([where, `controls under 44 px, hard to hit with a thumb: ${list(thumb)}`]);
-          if (width < 700 && m.zoom.length) findings.push([where, `fields with text under 16 px, iPhones zoom in on these: ${m.zoom.slice(0, 5).join(', ')}`]);
-          if (m.nameless.length) findings.push([where, `controls without a name for screen readers: ${m.nameless.slice(0, 5).join(', ')}`]);
+          if (width < 700 && m.zoom.length) findings.push([where, `fields with text under 16 px, iPhones zoom in on these: ${m.zoom.slice(0, 5).map((x) => plain(x, 90)).join(', ')}`]);
+          if (m.nameless.length) findings.push([where, `controls without a name for screen readers: ${m.nameless.slice(0, 5).map((x) => plain(x, 80)).join(', ')}`]);
         }
         if (axeSource) {
           await page.evaluate(axeSource);
@@ -224,7 +247,7 @@ async function main(argv) {
             console.error(asked.size ? `The page asked for:\n  ${[...asked].slice(0, 12).join('\n  ')}` : 'The page made no data call from the browser. If the server fetches the data, test the states there or with a component test.');
             return 2;
           }
-          untested.push(`${state}, ${width} px, ${scheme}: ${String(e.message).split('\n')[0]}`);
+          untested.push(`${state}, ${width} px, ${scheme}: ${plain(String(e.message).split('\n')[0])}`);
           if (state === 'data' && scheme === 'light') break outer;
         }
       }
@@ -234,7 +257,7 @@ async function main(argv) {
 
   // the same words at two widths are one finding
   const merged = new Map();
-  for (const [where, what] of findings) merged.set(what, [...(merged.get(what) || []), where]);
+  for (const [where, text] of findings) { const what = plain(text, 700); merged.set(what, [...(merged.get(what) || []), where]); }
   const rows = [...merged].map(([what, w]) => {
     const by = new Map(); // "empty, 390 px" and "not allowed, 390 px" become "empty, not allowed at 390 px"
     for (const [state, ...rest] of w.map((x) => x.split(', '))) by.set(state, [...(by.get(state) || []), rest.join(' ')]);
@@ -245,11 +268,12 @@ async function main(argv) {
 :root{color-scheme:light dark;--bg:light-dark(#fff,#000);--text:light-dark(#16181a,#f3f4f5);--muted:light-dark(#575d65,#a8aeb5);--line:light-dark(#dfe2e6,#2b2e32)}
 body{margin:0;padding:24px 16px 64px;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}h1{font-size:28px;margin:0 0 8px}td,th{text-align:left;vertical-align:top;padding:8px 16px 8px 0;border-bottom:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px}figure{margin:0}figcaption{color:var(--muted)}img{max-width:100%;max-height:520px;border:1px solid var(--line)}</style></head><body><h1>One screen, every state</h1>
-<p>${esc(a.folder ? a.page.replace(LOCAL, '') : a.page.split('?')[0])}</p><table><tr><th>State</th><th>Found</th></tr>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+<p>${esc(a.folder ? decodeURIComponent(a.page.replace(LOCAL, '')) : a.page.split('?')[0])}</p><table><tr><th>State</th><th>Found</th></tr>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
 <div class="grid">${shots.map(([s, w, c]) => { const f = `${s.replace(' ', '-')}-${w}-${c}.png`; return `<figure><figcaption>${s}, ${w} px, ${c}</figcaption><a href="${f}"><img src="${f}" alt="${s} at ${w} px, ${c}" loading="lazy"></a></figure>`; }).join('')}</div></body></html>`);
   if (rows.length) console.log('| State | Found |\n|---|---|');
   for (const [w, what] of rows) console.log(`| ${w} | ${what} |`);
   console.log(`\n${tests} of ${a.widths.length * (STATES.length + 1)} looks done, ${rows.length} findings. ${axeSource ? 'axe ran.' : 'axe did NOT run (npm i -D axe-core adds it).'}`);
+  if (blocked.size) console.log(`Not loaded, because a local page gets nothing from the web: ${[...blocked].slice(0, 8).join(', ')}. The pictures can look different from the real page. Give the page as a web address if you need them.`);
   for (const u of untested) console.log(`NOT TESTED: ${u}`);
   console.log(`Pictures: ${join(out, 'index.html')}${a.hasMock ? '' : '  They show real data. Keep the folder out of git.'}`);
   return untested.length || !tests ? 2 : rows.length ? 1 : 0;
