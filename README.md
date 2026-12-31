@@ -19,22 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**App Frontend Engineer Agent** is a free, open-source AI agent skill. It builds and fixes the signed-in screens of a web app: token-only styling, both themes, phone-safe layouts, accessible status signals and tests with counts. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**App Frontend Engineer Agent** is a free, open-source AI agent skill. It puts a screen of your web app into every state and shows what the user would see on a phone and a desktop. It builds or fixes the screen with your own components and tokens. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**What does a new customer see before there is any data?** The script puts one screen into every state, on a phone and a desktop:
-
-```text
-$ node scripts/screen_check.mjs scripts/sample/members.html --api "**/api/members" --mock scripts/sample/members.json
-| empty, not allowed at 390 px and 1440 px | says nothing: the screen is blank or looks as if it were loading |
-| broken at 390 px and 1440 px | shows the server's own error text to the user |
-| data at 390 px and 390 px dark | scrolls sideways by 335 px, look at td |
-```
-
-Shortened. Then the skill has words to start from for each state and fixes the screen. The script needs Playwright in your
-project and tells you how to add it. It does not see data fetched on the server, whether the words are good, what happens
-after a click and a screen reader's view. Run the sample inside `skills/app-frontend-engineer-agent/`.
 
 <h3>It looks for what you already have</h3>
 
@@ -75,6 +62,16 @@ It builds what a person without permission sees and does not leave it to chance.
 8. **A hand-back you can check.** Files, counts, pictures and what was not tested.
 
 </details>
+
+## What the script does not do
+
+`screen_check.mjs` needs Playwright in your project and tells you how to add it. It does not see data fetched on the server, whether
+the words are good, what happens after a click and a screen reader's view. To repeat the worked example, run this inside
+`skills/app-frontend-engineer-agent/`:
+
+```bash
+node scripts/screen_check.mjs scripts/sample/members.html --api "**/api/members" --mock scripts/sample/members.json
+```
 
 ## Quick install
 
