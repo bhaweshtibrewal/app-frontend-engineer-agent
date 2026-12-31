@@ -2,6 +2,17 @@
 
 All notable changes to App frontend engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/screen_check.mjs` answers the screen's data call itself and shows it slow, empty, broken, not allowed and offline, at
+  390 and 1440 px. It lists what the user would see and saves the pictures. It needs Playwright and says so when it is
+  missing. If no request matched, it stops and does not call that a pass.
+- New: `references/state-matrix.md` has words to start from for every state, with signed out, not saved and empty after a search.
+- New: a sample screen before and after, a worked example made with it and tests. The browser tests need Playwright and say when
+  they are skipped.
+- Changed: a founder with a coding agent is the default. Cards, a lead and a writer are optional.
+- `SKILL.md` is shorter and gives a first result before it asks.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.
