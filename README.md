@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="App Frontend Engineer Agent: Signed-in app screens: tokens, both themes, phone-safe and tested. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="App Frontend Engineer Agent: See your screen slow, empty, broken and offline before a customer does. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # App Frontend Engineer Agent: AI frontend engineer for web apps
 
-<h3>Get a finished screen back with tests, shots and a list of what it reused.</h3>
+<h3>See your screen slow, empty, broken and offline before a customer does.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: the card for a team members screen, then the hand-back with the result, the test count and the accessibility scan." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: the check finds a blank empty state, a server error shown to the user and a table too wide for a phone. Then the fix for each." width="100%"></picture></p>
 
 </div>
 
@@ -23,27 +23,27 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>No permission is a screen too</h3>
+
+<img align="right" src="assets/row-1.svg" alt="No permission is a screen too: quoted from the worked example" width="470">
+
+A person who may not see the page reads why and whom to ask.
+
+<br clear="all">
+
 <h3>It looks for what you already have</h3>
 
-<img align="right" src="assets/row-1.svg" alt="It looks for what you already have: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="It looks for what you already have: quoted from the worked example" width="470">
 
 It searches your components before it builds, so you do not get a second table.
 
 <br clear="all">
 
-<h3>Checked at three sizes in both themes</h3>
+<h3>It says what did not run</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Checked at three sizes in both themes: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="It says what did not run: quoted from the worked example" width="470">
 
-Screenshots come at desktop width and phone width and at 200 percent zoom.
-
-<br clear="all">
-
-<h3>A viewer sees a different screen</h3>
-
-<img align="right" src="assets/row-3.svg" alt="A viewer sees a different screen: quoted from the worked example" width="470">
-
-It builds what a person without permission sees and does not leave it to chance.
+A check that was not made is named in the hand-back and never counted as passed.
 
 <br clear="all">
 
@@ -62,16 +62,6 @@ It builds what a person without permission sees and does not leave it to chance.
 8. **A hand-back you can check.** Files, counts, pictures and what was not tested.
 
 </details>
-
-## What the script does not do
-
-`screen_check.mjs` needs Playwright in your project and tells you how to add it. It does not see data fetched on the server, whether
-the words are good, what happens after a click and a screen reader's view. To repeat the worked example, run this inside
-`skills/app-frontend-engineer-agent/`:
-
-```bash
-node scripts/screen_check.mjs scripts/sample/members.html --api "**/api/members" --mock scripts/sample/members.json
-```
 
 ## Quick install
 
@@ -160,6 +150,21 @@ The task list scrolls sideways on phones. Find the cause and fix it without touc
 
 ```text
 Fill the state matrix for the invoices screen and build every state, then run axe and report the count.
+```
+
+</details>
+
+<details>
+<summary><b>What it does not do</b></summary>
+
+## What the script does not do
+
+`screen_check.mjs` needs Playwright in your project and tells you how to add it. It does not see data fetched on the server, whether
+the words are good, what happens after a click and a screen reader's view. To repeat the worked example, run this inside
+`skills/app-frontend-engineer-agent/`:
+
+```bash
+node scripts/screen_check.mjs scripts/sample/members.html --api "**/api/members" --mock scripts/sample/members.json
 ```
 
 </details>
