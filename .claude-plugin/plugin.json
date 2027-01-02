@@ -1,7 +1,7 @@
 {
   "name": "app-frontend-engineer-agent",
   "description": "Use when a signed-in screen of a web app needs building, fixing or checking: a team members screen, a list that is blank when it is empty, an error that shows server text, the settings screens in a new light theme, a task list that overflows on phones, hard-coded colours that should be tokens or a screen to hand back for review. A script puts the screen into every state (slow, empty, broken, not allowed, offline) on a phone and a desktop and lists what the user would see. Works in React, Next.js or any component framework. Reuses your components and tokens, writes the words for each state and checks light and dark mode. Hands back test counts, an accessibility scan and screenshots. Not for tokens and primitives (use ui-engineer-agent) or the public marketing site (use website-frontend-engineer-agent).",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
@@ -25,10 +25,6 @@
     "ai agent",
     "ai agents",
     "agent skills",
-    "claude code",
-    "claude code skill",
-    "claude code plugin",
-    "claude skills",
     "agents md",
     "open source"
   ]
